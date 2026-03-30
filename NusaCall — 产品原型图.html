@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NusaCall — 产品原型图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1a73e8;--g:#1ab26b;--o:#e65100;--r:#d32f2f;--pu:#7b1fa2;--bg:#f0f4fb;--sur:#fff;--bor:#dde3ef;--txt:#1d2433;--txt2:#5a6280}
+body{font-family:'PingFang SC','Helvetica Neue',Arial,sans-serif;background:#1a1f36;color:var(--txt);font-size:14px}
+.page-nav{background:#111827;border-bottom:1px solid #2d3561;display:flex;align-items:center;padding:0 24px;height:50px;gap:4px;position:sticky;top:0;z-index:99}
+.page-nav .logo{font-size:16px;font-weight:700;color:#fff;margin-right:20px}
+.page-nav a{padding:5px 12px;border-radius:5px;font-size:12px;color:rgba(255,255,255,.6);text-decoration:none;cursor:pointer;white-space:nowrap}
+.page-nav a:hover,.page-nav a.on{background:rgba(26,115,232,.35);color:#fff}
+.page-nav .back{margin-left:auto;background:#1a73e8;color:#fff;padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600}
+.screens{padding:28px 20px 60px;max-width:1200px;margin:0 auto}
+.screen-block{margin-bottom:48px}
+.screen-label{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.screen-label .sn{background:var(--p);color:#fff;border-radius:6px;font-size:12px;padding:3px 10px;font-weight:700}
+.screen-label .st{font-size:17px;font-weight:700;color:#fff}
+.screen-desc{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:14px;padding-left:4px}
+
+/* 浏览器壳 */
+.bshell{border-radius:12px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.bbar{background:#2d3561;padding:10px 16px;display:flex;align-items:center;gap:8px}
+.bdot{width:11px;height:11px;border-radius:50%}
+.bd-r{background:#ff5f56}.bd-y{background:#ffbd2e}.bd-g{background:#27c93f}
+.burl{flex:1;background:#1a1f36;border-radius:5px;font-size:12px;color:rgba(255,255,255,.45);padding:4px 12px}
+
+/* App layout */
+.app{display:flex;height:580px;overflow:hidden;background:#fff}
+
+/* Sidebar */
+.sb{width:190px;background:#1a1f36;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
+.sb-logo{padding:14px 15px 11px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo .nm{font-size:15px;font-weight:700;color:#fff}
+.sb-logo .sm{font-size:10px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-menu{flex:1;overflow-y:auto;padding:6px 0}
+.sb-gl{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;padding:9px 15px 3px}
+.si{display:flex;align-items:center;gap:9px;padding:8px 15px;font-size:12px;color:rgba(255,255,255,.6);cursor:pointer}
+.si:hover{background:rgba(255,255,255,.06);color:#fff}
+.si.act{background:rgba(26,115,232,.3);color:#fff;font-weight:600;border-right:3px solid #1a73e8}
+.si .ic{font-size:14px;width:17px;text-align:center}
+.si .bg{margin-left:auto;background:#e8401a;color:#fff;border-radius:10px;font-size:10px;padding:1px 5px;font-weight:700}
+.sb-user{padding:11px 15px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.su-info .un{font-size:11px;color:#fff;font-weight:600}
+.su-info .ur{font-size:10px;color:rgba(255,255,255,.4)}
+
+/* Main */
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:46px;background:#fff;border-bottom:1px solid var(--bor);display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0}
+.tb-title{font-size:14px;font-weight:700}
+.sp{flex:1}
+.content{flex:1;overflow-y:auto;padding:14px 16px;background:#f7f9fc}
+
+/* KPI卡 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kc{background:#fff;border-radius:8px;border:1px solid var(--bor);padding:10px 12px;display:flex;align-items:flex-start;gap:9px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.ki{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.kv{font-size:20px;font-weight:700;line-height:1.2}
+.kl{font-size:10px;color:var(--txt2);margin-top:1px}
+.kt{font-size:10px;font-weight:600;margin-top:2px}
+.up{color:var(--g)}.dn{color:var(--r)}
+
+/* 图表行 */
+.dr{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:10px}
+.dc{background:#fff;border-radius:8px;border:1px solid var(--bor);padding:12px}
+.dc-t{font-size:11px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.dd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.bars{display:flex;align-items:flex-end;gap:4px;height:72px}
+.bar{flex:1;border-radius:3px 3px 0 0;cursor:pointer}
+.bar:hover{opacity:.8}
+.bls{display:flex;gap:4px;margin-top:3px}
+.bl{flex:1;text-align:center;font-size:8px;color:#999}
+.alist{display:flex;flex-direction:column;gap:5px}
+.ar{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.ar:last-child{border-bottom:none}
+.aav{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.an{font-size:11px;font-weight:600;flex:1}
+.as{font-size:10px;color:var(--txt2)}
+.sb2{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.s-on{background:#e6f4ea;color:#1ab26b}.s-bs{background:#fff3e0;color:#e65100}
+.s-br{background:#f3e8fd;color:#7b1fa2}.s-of{background:#f0f0f0;color:#999}
+
+/* 渠道进度 */
+.ch-row{display:flex;align-items:center;gap:7px;font-size:11px;margin-bottom:5px}
+.ch-label{width:72px;color:var(--txt2)}
+.ch-bar{flex:1;background:#f0f4fb;border-radius:3px;height:8px}
+.ch-fill{height:100%;border-radius:3px}
+.ch-val{width:28px;text-align:right;font-weight:600}
+
+/* 来电工作台 */
+.cw{display:flex;height:100%;gap:10px;overflow:hidden}
+.cl{width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+.cr{flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.cc{background:#fff;border-radius:8px;border:1px solid var(--bor);padding:13px}
+.caller-h{display:flex;gap:10px;align-items:center;margin-bottom:11px}
+.cav2{width:42px;height:42px;border-radius:50%;background:#1a73e8;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cn{font-size:13px;font-weight:700}
+.cp{font-size:11px;color:var(--txt2)}
+.ir{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid #f8f8f8}
+.ir:last-child{border-bottom:none}
+.ik{color:var(--txt2)}.iv{font-weight:500}
+.call-bar{background:linear-gradient(90deg,#1a73e8,#0d47a1);color:#fff;border-radius:7px;padding:9px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.ctimer{font-size:19px;font-weight:700;font-family:monospace}
+.csl{font-size:11px;opacity:.85}
+.cbtns{display:flex;gap:6px;flex-wrap:wrap}
+.cbtn{flex:1;min-width:52px;padding:7px 3px;border-radius:7px;border:none;font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cbtn .ci{font-size:16px}
+.cb-b{background:#e8f0fe;color:#1a73e8}.cb-o{background:#fff3e0;color:#e65100}
+.cb-p{background:#f3e8fd;color:#7b1fa2}.cb-g{background:#e6f4ea;color:#1ab26b}
+.cb-hang{background:#d32f2f;color:#fff;width:100%;flex-direction:row;gap:5px;padding:9px;margin-top:8px;flex:none}
+.crm-p{background:#fff;border-radius:8px;border:1px solid var(--bor);padding:13px;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.ctabs{display:flex;gap:3px;margin-bottom:10px;border-bottom:1px solid var(--bor);padding-bottom:7px}
+.ctab{font-size:11px;padding:3px 10px;border-radius:4px;cursor:pointer;color:var(--txt2)}
+.ctab.act{background:#e8f0fe;color:var(--p);font-weight:600}
+.ccon{flex:1;overflow-y:auto}
+.hi{display:flex;gap:7px;padding:7px 0;border-bottom:1px solid #f5f5f5}
+.hi:last-child{border-bottom:none}
+.hic{font-size:15px;flex-shrink:0}
+.ht{font-size:11px;font-weight:600}
+.hd{font-size:10px;color:var(--txt2)}
+.hm{font-size:9px;color:#bbb;margin-top:1px}
+.ai-box{background:#f0f4fb;border-radius:7px;padding:9px 11px;font-size:11px;flex-shrink:0}
+.ai-tit{font-weight:700;color:var(--p);margin-bottom:6px}
+.ai-s{background:#fff;border:1px solid var(--bor);border-radius:5px;padding:5px 9px;font-size:10px;color:var(--txt2);margin-bottom:4px;cursor:pointer;line-height:1.5}
+.ai-s:hover{border-color:var(--p);color:var(--p)}
+.note-box{background:#fff;border-radius:8px;border:1px solid var(--bor);padding:11px;flex-shrink:0}
+.note-area{border:1px solid var(--bor);border-radius:5px;padding:7px;font-size:11px;color:var(--txt2);background:#fafbfc;min-height:56px;line-height:1.6}
+
+/* 工单 */
+.tt{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--bor)}
+.tt th{background:#f0f4fb;color:var(--txt);font-weight:600;padding:8px 10px;text-align:left;border-bottom:1px solid var(--bor)}
+.tt td{padding:8px 10px;border-bottom:1px solid #f5f5f5;vertical-align:middle}
+.tt tr:last-child td{border-bottom:none}
+.tt tr:hover td{background:#fafbff}
+.tid{color:var(--p);font-weight:600}
+.tpri{font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+.tpu{background:#fce8e6;color:#d32f2f}.tph{background:#fff3e0;color:#e65100}.tpn{background:#e8f0fe;color:#1a73e8}
+.tsta{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.ts-open{background:#fff3e0;color:#e65100}.ts-proc{background:#e8f0fe;color:#1a73e8}
+.ts-done{background:#e6f4ea;color:#1ab26b}.ts-pend{background:#f3e8fd;color:#7b1fa2}
+
+/* 报表 */
+.rkpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}
+.rk{background:#fff;border-radius:7px;border:1px solid var(--bor);padding:9px 10px;text-align:center}
+.rk .rv{font-size:18px;font-weight:700;color:var(--p)}
+.rk .rl{font-size:10px;color:var(--txt2);margin-top:2px}
+.rk .rt{font-size:10px;font-weight:600;margin-top:2px}
+
+/* AI机器人流程图 */
+.bot-layout{display:flex;gap:12px;height:100%}
+.bot-left{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.bot-right{flex:1;overflow-y:auto}
+.flow-canvas{background:#f7f9fc;border-radius:8px;border:1px solid var(--bor);padding:16px;min-height:450px;position:relative}
+.fn{background:#fff;border-radius:8px;padding:10px 12px;font-size:11px;cursor:pointer;border:2px solid var(--bor);margin-bottom:8px;width:100%}
+.fn:hover{border-color:var(--p)}
+.fn-start{border-color:#1ab26b;background:#e6f4ea}
+.fn-cond{border-color:#f5a623;background:#fff3e0}
+.fn-act{border-color:#1a73e8;background:#e8f0fe}
+.fn-end{border-color:#d32f2f;background:#fce8e6}
+.fn-t{font-weight:600;margin-bottom:2px}
+.fn-d{font-size:10px;color:var(--txt2)}
+.flow-node{background:#fff;border-radius:8px;padding:10px 14px;font-size:11px;border:2px solid;display:inline-flex;flex-direction:column;min-width:160px;max-width:180px}
+.flow-arr{text-align:center;color:#bbb;font-size:13px;margin:4px 0}
+.flow-row{display:flex;gap:16px;align-items:flex-start;justify-content:center;margin-bottom:4px}
+.flow-col{display:flex;flex-direction:column;align-items:center}
+.conn-line{width:2px;height:20px;background:#bbb;margin:0 auto}
+.conn-h{height:2px;background:#bbb;min-width:60px;margin-top:20px}
+.tag-sm{display:inline-block;font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600;margin-top:4px}
+
+.hr{border:none;border-top:2px dashed rgba(255,255,255,.1);margin:32px 0}
+
+@media(max-width:800px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .dr{grid-template-columns:1fr}
+  .rkpis{grid-template-columns:repeat(3,1fr)}
+  .cw{flex-direction:column;height:auto}
+  .cl{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="page-nav">
+  <div class="logo">🏝️ NusaCall</div>
+  <a href="#s1" class="on">仪表盘</a>
+  <a href="#s2">来电工作台</a>
+  <a href="#s3">工单管理</a>
+  <a href="#s4">数据报表</a>
+  <a href="#s5">AI 机器人</a>
+  <a href="nusacall_prd.html" class="back">← 返回 PRD</a>
+</div>
+<div class="screens">
+
+<!-- ========== Screen 1: 仪表盘 ========== -->
+<div class="screen-block" id="s1">
+  <div class="screen-label"><span class="sn">Screen 1</span><span class="st">管理员仪表盘 — 实时运营监控</span></div>
+  <div class="screen-desc">管理员视角：实时 KPI 卡、来电小时趋势、坐席在线状态、渠道分布分析</div>
+  <div class="bshell">
+    <div class="bbar"><div class="bdot bd-r"></div><div class="bdot bd-y"></div><div class="bdot bd-g"></div><div class="burl">app.nusacall.id/dashboard</div></div>
+    <div class="app">
+      <div class="sb">
+        <div class="sb-logo"><div class="nm">🏝️ NusaCall</div><div class="sm">Pusat Kontak Cerdas</div></div>
+        <div class="sb-menu">
+          <div class="sb-gl">监控</div>
+          <div class="si act"><span class="ic">📊</span> Dashboard</div>
+          <div class="si"><span class="ic">📞</span> Live Queue <span class="bg">12</span></div>
+          <div class="sb-gl">工作</div>
+          <div class="si"><span class="ic">🎧</span> My Workspace</div>
+          <div class="si"><span class="ic">🎫</span> Tiket <span class="bg">5</span></div>
+          <div class="si"><span class="ic">💬</span> Pesan</div>
+          <div class="sb-gl">管理</div>
+          <div class="si"><span class="ic">👥</span> Agen</div>
+          <div class="si"><span class="ic">🤖</span> Chatbot AI</div>
+          <div class="si"><span class="ic">📈</span> Laporan</div>
+          <div class="si"><span class="ic">⚙️</span> Pengaturan</div>
+        </div>
+        <div class="sb-user"><div class="av" style="background:#1a73e8">A</div><div class="su-info"><div class="un">Admin Budi</div><div class="ur">Super Admin</div></div></div>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <div class="tb-title">Dashboard — Hari Ini</div>
+          <div class="sp"></div>
+          <div style="background:#f0f4fb;border-radius:6px;padding:4px 10px;font-size:11px;color:#999">🔍 Cari...</div>
+          <div style="width:30px;height:30px;background:#f0f4fb;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative">🔔<span style="position:absolute;top:3px;right:3px;width:7px;height:7px;background:#e8401a;border-radius:50%;border:1px solid #fff"></span></div>
+        </div>
+        <div class="content">
+          <div class="kpis">
+            <div class="kc"><div class="ki" style="background:#e8f0fe">📞</div><div><div class="kv" style="color:#1a73e8">1,284</div><div class="kl">今日总来电</div><div class="kt up">↑ 8.3% vs 昨日</div></div></div>
+            <div class="kc"><div class="ki" style="background:#e6f4ea">✅</div><div><div class="kv" style="color:#1ab26b">94.2%</div><div class="kl">接听率</div><div class="kt up">↑ 1.5%</div></div></div>
+            <div class="kc"><div class="ki" style="background:#fff3e0">⏱️</div><div><div class="kv" style="color:#e65100">3m24s</div><div class="kl">平均处理时长 AHT</div><div class="kt dn">偏高 ↑0.2m</div></div></div>
+            <div class="kc"><div class="ki" style="background:#f3e8fd">😊</div><div><div class="kv" style="color:#7b1fa2">4.6</div><div class="kl">CSAT 评分 /5.0</div><div class="kt up">↑ 0.1</div></div></div>
+          </div>
+          <div class="dr">
+            <div class="dc">
+              <div class="dc-t"><div class="dd" style="background:#1a73e8"></div>今日来电趋势（按小时）</div>
+              <div class="bars">
+                <div class="bar" style="height:30%;background:#bbdefb" title="08:00 42通"></div>
+                <div class="bar" style="height:46%;background:#90caf9" title="09:00 65通"></div>
+                <div class="bar" style="height:68%;background:#64b5f6" title="10:00 95通"></div>
+                <div class="bar" style="height:85%;background:#1a73e8" title="11:00 120通"></div>
+                <div class="bar" style="height:100%;background:#1565c0" title="12:00 145通"></div>
+                <div class="bar" style="height:79%;background:#1a73e8" title="13:00 112通"></div>
+                <div class="bar" style="height:90%;background:#1a73e8" title="14:00 128通"></div>
+                <div class="bar" style="height:72%;background:#42a5f5" title="15:00 102通"></div>
+                <div class="bar" style="height:54%;background:#64b5f6" title="16:00 76通"></div>
+                <div class="bar" style="height:36%;background:#90caf9" title="17:00 52通"></div>
+              </div>
+              <div class="bls"><div class="bl">08</div><div class="bl">09</div><div class="bl">10</div><div class="bl">11</div><div class="bl">12</div><div class="bl">13</div><div class="bl">14</div><div class="bl">15</div><div class="bl">16</div><div class="bl">17</div></div>
+              <div style="margin-top:7px;display:flex;gap:10px;font-size:10px;color:#999">
+                <span>📞 峰值 12:00 · 145通</span><span>🤖 AI 解决率 62%</span><span>📱 WhatsApp 38%</span>
+              </div>
+            </div>
+            <div class="dc">
+              <div class="dc-t"><div class="dd" style="background:#1ab26b"></div>坐席实时状态（16 人在线）</div>
+              <div class="alist">
+                <div class="ar"><div class="aav" style="background:#1a73e8">S</div><div class="an">Siti Rahayu</div><div class="as">12通</div><div class="sb2 s-bs">通话中</div></div>
+                <div class="ar"><div class="aav" style="background:#1ab26b">B</div><div class="an">Budi Santoso</div><div class="as">8通</div><div class="sb2 s-on">空闲</div></div>
+                <div class="ar"><div class="aav" style="background:#f5a623">D</div><div class="an">Dewi Lestari</div><div class="as">15通</div><div class="sb2 s-br">小休</div></div>
+                <div class="ar"><div class="aav" style="background:#7b1fa2">R</div><div class="an">Rizky Pratama</div><div class="as">10通</div><div class="sb2 s-bs">通话中</div></div>
+                <div class="ar"><div class="aav" style="background:#e8401a">A</div><div class="an">Ayu Permata</div><div class="as">6通</div><div class="sb2 s-on">空闲</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dc">
+            <div class="dc-t"><div class="dd" style="background:#f5a623"></div>渠道分布 — 今日</div>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+              <div style="flex:1;min-width:180px">
+                <div class="ch-row"><span class="ch-label">📞 电话</span><div class="ch-bar"><div class="ch-fill" style="width:45%;background:#1a73e8"></div></div><span class="ch-val">45%</span></div>
+                <div class="ch-row"><span class="ch-label">💬 WhatsApp</span><div class="ch-bar"><div class="ch-fill" style="width:38%;background:#25d366"></div></div><span class="ch-val">38%</span></div>
+                <div class="ch-row"><span class="ch-label">📧 Email</span><div class="ch-bar"><div class="ch-fill" style="width:10%;background:#f5a623"></div></div><span class="ch-val">10%</span></div>
+                <div class="ch-row"><span class="ch-label">🤖 AI Bot</span><div class="ch-bar"><div class="ch-fill" style="width:7%;background:#7b1fa2"></div></div><span class="ch-val">7%</span></div>
+              </div>
+              <div style="display:flex;gap:9px">
+                <div style="text-align:center;background:#f0f4fb;padding:7px 12px;border-radius:7px;font-size:11px"><div style="font-size:17px;font-weight:700;color:#1a73e8">23</div><div>排队中</div></div>
+                <div style="text-align:center;background:#f0f4fb;padding:7px 12px;border-radius:7px;font-size:11px"><div style="font-size:17px;font-weight:700;color:#e65100">2m10s</div><div>平均等待</div></div>
+                <div style="text-align:center;background:#f0f4fb;padding:7px 12px;border-radius:7px;font-size:11px"><div style="font-size:17px;font-weight:700;color:#1ab26b">5.8%</div><div>放弃率</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- ========== Screen 2: 来电工作台 ========== -->
+<div class="screen-block" id="s2">
+  <div class="screen-label"><span class="sn">Screen 2</span><span class="st">坐席来电工作台 — 通话 + CRM 一体化</span></div>
+  <div class="screen-desc">来电接听界面：左侧客户信息卡 + 通话控制台，右侧 CRM 历史 + AI 话术推荐 + 通话备注</div>
+  <div class="bshell">
+    <div class="bbar"><div class="bdot bd-r"></div><div class="bdot bd-y"></div><div class="bdot bd-g"></div><div class="burl">app.nusacall.id/workspace</div></div>
+    <div class="app">
+      <div class="sb">
+        <div class="sb-logo"><div class="nm">🏝️ NusaCall</div><div class="sm">Pusat Kontak Cerdas</div></div>
+        <div class="sb-menu">
+          <div class="sb-gl">监控</div>
+          <div class="si"><span class="ic">📊</span> Dashboard</div>
+          <div class="si"><span class="ic">📞</span> Live Queue <span class="bg">12</span></div>
+          <div class="sb-gl">工作</div>
+          <div class="si act"><span class="ic">🎧</span> My Workspace</div>
+          <div class="si"><span class="ic">🎫</span> Tiket <span class="bg">5</span></div>
+          <div class="si"><span class="ic">💬</span> Pesan</div>
+          <div class="sb-gl">管理</div>
+          <div class="si"><span class="ic">👥</span> Agen</div>
+          <div class="si"><span class="ic">🤖</span> Chatbot AI</div>
+          <div class="si"><span class="ic">📈</span> Laporan</div>
+        </div>
+        <div class="sb-user"><div class="av" style="background:#1ab26b">S</div><div class="su-info"><div class="un">Siti Rahayu</div><div class="ur">Senior Agent</div></div></div>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <div class="tb-title">🎧 Ruang Kerja</div>
+          <div style="margin-left:8px;background:#fff3e0;color:#e65100;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px">通话中</div>
+          <div class="sp"></div>
+          <div style="font-size:11px;color:var(--txt2)">今日: 12通 · AHT 3m22s · CSAT 4.8⭐</div>
+        </div>
+        <div class="content" style="padding:10px">
+          <div class="cw">
+            <div class="cl">
+              <div class="cc">
+                <div class="caller-h">
+                  <div class="cav2">👩</div>
+                  <div>
+                    <div class="cn">Ibu Ratna Dewi</div>
+                    <div class="cp">+62-812-3456-7890</div>
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">
+                      <span style="background:#e8f0fe;color:#1a73e8;font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600">VIP客户</span>
+                      <span style="background:#fff3e0;color:#e65100;font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600">第3次来电</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ir"><span class="ik">客户ID</span><span class="iv">CUS-20451</span></div>
+                <div class="ir"><span class="ik">客户等级</span><span class="iv" style="color:#f5a623;font-weight:700">⭐ 金牌会员</span></div>
+                <div class="ir"><span class="ik">来电类型</span><span class="iv">技术支持</span></div>
+                <div class="ir"><span class="ik">IVR 选择</span><span class="iv">2→1（账单问题）</span></div>
+                <div class="ir"><span class="ik">历史工单</span><span class="iv">3张（1待处理）</span></div>
+              </div>
+              <div class="cc">
+                <div class="call-bar">
+                  <div>
+                    <div class="ctimer">04:37</div>
+                    <div class="csl">通话进行中</div>
+                  </div>
+                  <div style="margin-left:auto;text-align:right;font-size:10px;opacity:.8">
+                    <div>🎙️ 录音中</div>
+                    <div style="margin-top:2px">😐 情绪: 中性</div>
+                  </div>
+                </div>
+                <div class="cbtns">
+                  <button class="cbtn cb-b"><span class="ci">🔇</span>静音</button>
+                  <button class="cbtn cb-o"><span class="ci">⏸️</span>保持</button>
+                  <button class="cbtn cb-p"><span class="ci">📲</span>转接</button>
+                  <button class="cbtn cb-g"><span class="ci">👥</span>会议</button>
+                </div>
+                <button class="cbtn cb-hang" style="width:100%;border-radius:7px;border:none;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px;background:#d32f2f;color:#fff;margin-top:7px">📵 挂断通话</button>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="crm-p">
+                <div class="ctabs">
+                  <div class="ctab act">历史记录</div>
+                  <div class="ctab">工单</div>
+                  <div class="ctab">客户信息</div>
+                  <div class="ctab">通话备注</div>
+                </div>
+                <div class="ccon">
+                  <div class="hi"><div class="hic">📞</div><div><div class="ht">来电 — 账单咨询</div><div class="hd">询问3月账单多扣费，已退款 Rp 150,000</div><div class="hm">2025-03-28 · Budi · 5m12s</div></div></div>
+                  <div class="hi"><div class="hic">💬</div><div><div class="ht">WhatsApp — 物流问题</div><div class="hd">订单 #ORD-88821 延迟，安抚并提供补偿券</div><div class="hm">2025-03-15 · AI Bot → Siti</div></div></div>
+                  <div class="hi"><div class="hic">🎫</div><div><div class="ht">工单 #TKT-4421 — 产品退换</div><div class="hd">退换申请通过，等待物流取件</div><div class="hm">2025-03-01 · 状态:处理中</div></div></div>
+                  <div class="hi"><div class="hic">📞</div><div><div class="ht">来电 — 密码重置</div><div class="hd">协助重置账号密码，已解决</div><div class="hm">2025-02-14 · Dewi · 2m30s</div></div></div>
+                </div>
+              </div>
+              <div class="ai-box">
+                <div class="ai-tit">🤖 AI 话术推荐（意图：账单问题）</div>
+                <div class="ai-s">💡 "Ibu Ratna, saya mohon maaf atas ketidaknyamanan ini. Biarkan saya periksa detail tagihan Anda."（我为此不便道歉，让我查看您的账单）</div>
+                <div class="ai-s">💡 建议操作：查询账单系统 CUS-20451 最近 2 次扣款记录</div>
+                <div class="ai-s">💡 注意：退款 &gt; Rp 500K 需主管授权，可转接 Supervisor Queue</div>
+              </div>
+              <div class="note-box">
+                <div style="font-size:11px;font-weight:600;margin-bottom:5px">📝 通话备注</div>
+                <div class="note-area">客户反映本月账单多扣 Rp 200,000，已核实为系统重复扣款。正在申请退款中...</div>
+                <div style="margin-top:7px;display:flex;gap:6px">
+                  <div style="flex:1"><div style="font-size:10px;color:var(--txt2);margin-bottom:3px">工单分类</div><div style="border:1px solid var(--bor);border-radius:4px;padding:3px 7px;font-size:11px;background:#fafbfc">账单 / 退款</div></div>
+                  <div style="flex:1"><div style="font-size:10px;color:var(--txt2);margin-bottom:3px">处理结果</div><div style="border:1px solid var(--bor);border-radius:4px;padding:3px 7px;font-size:11px;background:#fafbfc">转工单处理</div></div>
+                  <button style="padding:0 12px;background:#1a73e8;color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;margin-top:auto">保存</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- ========== Screen 3: 工单管理 ========== -->
+<div class="screen-block" id="s3">
+  <div class="screen-label"><span class="sn">Screen 3</span><span class="st">工单管理系统</span></div>
+  <div class="screen-desc">多维筛选、优先级 + SLA 状态一览、批量操作与快速指派</div>
+  <div class="bshell">
+    <div class="bbar"><div class="bdot bd-r"></div><div class="bdot bd-y"></div><div class="bdot bd-g"></div><div class="burl">app.nusacall.id/tickets</div></div>
+    <div class="app">
+      <div class="sb">
+        <div class="sb-logo"><div class="nm">🏝️ NusaCall</div><div class="sm">Pusat Kontak Cerdas</div></div>
+        <div class="sb-menu">
+          <div class="sb-gl">监控</div>
+          <div class="si"><span class="ic">📊</span> Dashboard</div>
+          <div class="si"><span class="ic">📞</span> Live Queue <span class="bg">12</span></div>
+          <div class="sb-gl">工作</div>
+          <div class="si"><span class="ic">🎧</span> My Workspace</div>
+          <div class="si act"><span class="ic">🎫</span> Tiket <span class="bg">5</span></div>
+          <div class="si"><span class="ic">💬</span> Pesan</div>
+          <div class="sb-gl">管理</div>
+          <div class="si"><span class="ic">👥</span> Agen</div>
+          <div class="si"><span class="ic">🤖</span> Chatbot AI</div>
+          <div class="si"><span class="ic">📈</span> Laporan</div>
+        </div>
+        <div class="sb-user"><div class="av" style="background:#7b1fa2">R</div><div class="su-info"><div class="un">Rizky Pratama</div><div class="ur">Team Lead</div></div></div>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <div class="tb-title">🎫 Manajemen Tiket</div>
+          <div class="sp"></div>
+          <button style="padding:5px 12px;background:#1a73e8;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer">+ Buat Tiket</button>
+        </div>
+        <div class="content">
+          <div style="display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap;align-items:center">
+            <select style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px"><option>全部状态</option></select>
+            <select style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px"><option>全部优先级</option></select>
+            <select style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px"><option>全部渠道</option></select>
+            <input type="text" placeholder="🔍 搜索工单..." style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px;width:150px">
+            <div style="margin-left:auto;display:flex;gap:5px">
+              <span style="background:#fce8e6;color:#d32f2f;font-size:10px;padding:3px 9px;border-radius:5px;font-weight:600">⚡ 紧急 3</span>
+              <span style="background:#fff3e0;color:#e65100;font-size:10px;padding:3px 9px;border-radius:5px;font-weight:600">🔥 SLA超时 2</span>
+            </div>
+          </div>
+          <table class="tt">
+            <thead><tr><th><input type="checkbox"></th><th>工单号</th><th>标题</th><th>客户</th><th>渠道</th><th>优先级</th><th>状态</th><th>负责人</th><th>SLA</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td class="tid">#TKT-5501</td><td>账单重复扣款退款申请</td><td>Ibu Ratna Dewi</td><td>📞 电话</td><td><span class="tpri tpu">紧急</span></td><td><span class="tsta ts-proc">处理中</span></td><td>Siti Rahayu</td><td style="color:#e65100;font-weight:600;font-size:11px">⚠️ 1h剩余</td><td><a style="font-size:11px;color:var(--p);cursor:pointer">查看</a></td></tr>
+              <tr><td><input type="checkbox"></td><td class="tid">#TKT-5498</td><td>订单 #ORD-88821 物流异常</td><td>Pak Hendra</td><td>💬 WhatsApp</td><td><span class="tpri tph">高</span></td><td><span class="tsta ts-open">待处理</span></td><td>未指派</td><td style="color:#d32f2f;font-weight:600;font-size:11px">🔴 已超时</td><td><a style="font-size:11px;color:var(--p);cursor:pointer">查看</a></td></tr>
+              <tr><td><input type="checkbox"></td><td class="tid">#TKT-5490</td><td>产品退换申请 — SKU-X2204</td><td>Ibu Wulandari</td><td>📧 Email</td><td><span class="tpri tpn">普通</span></td><td><span class="tsta ts-proc">处理中</span></td><td>Budi Santoso</td><td style="color:#1ab26b;font-size:11px">✓ 18h剩余</td><td><a style="font-size:11px;color:var(--p);cursor:pointer">查看</a></td></tr>
+              <tr><td><input type="checkbox"></td><td class="tid">#TKT-5482</td><td>APP 登录异常无法使用</td><td>Pak Dimas</td><td>📞 电话</td><td><span class="tpri tpu">紧急</span></td><td><span class="tsta ts-open">待处理</span></td><td>Ayu Permata</td><td style="color:#e65100;font-weight:600;font-size:11px">⚠️ 2h剩余</td><td><a style="font-size:11px;color:var(--p);cursor:pointer">查看</a></td></tr>
+              <tr><td><input type="checkbox"></td><td class="tid">#TKT-5471</td><td>会员积分未到账咨询</td><td>Ibu Sari</td><td>💬 WhatsApp</td><td><span class="tpri tpn">普通</span></td><td><span class="tsta ts-done">已解决</span></td><td>Dewi Lestari</td><td style="color:#1ab26b;font-size:11px">✓ 已完成</td><td><a style="font-size:11px;color:var(--p);cursor:pointer">查看</a></td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--txt2)">
+            <span>共 248 条工单，显示 1-5</span>
+            <div style="display:flex;gap:4px">
+              <button style="padding:3px 8px;border:1px solid var(--bor);border-radius:4px;font-size:11px;background:#fff;cursor:pointer">←</button>
+              <button style="padding:3px 8px;border:1px solid var(--p);border-radius:4px;font-size:11px;background:#1a73e8;color:#fff;cursor:pointer">1</button>
+              <button style="padding:3px 8px;border:1px solid var(--bor);border-radius:4px;font-size:11px;background:#fff;cursor:pointer">2</button>
+              <button style="padding:3px 8px;border:1px solid var(--bor);border-radius:4px;font-size:11px;background:#fff;cursor:pointer">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- ========== Screen 4: 数据报表 ========== -->
+<div class="screen-block" id="s4">
+  <div class="screen-label"><span class="sn">Screen 4</span><span class="st">数据报表中心</span></div>
+  <div class="screen-desc">多维数据分析：KPI 趋势、坐席绩效、AI 处理率、渠道对比，支持导出 Excel/PDF</div>
+  <div class="bshell">
+    <div class="bbar"><div class="bdot bd-r"></div><div class="bdot bd-y"></div><div class="bdot bd-g"></div><div class="burl">app.nusacall.id/reports</div></div>
+    <div class="app">
+      <div class="sb">
+        <div class="sb-logo"><div class="nm">🏝️ NusaCall</div><div class="sm">Pusat Kontak Cerdas</div></div>
+        <div class="sb-menu">
+          <div class="sb-gl">监控</div>
+          <div class="si"><span class="ic">📊</span> Dashboard</div>
+          <div class="si"><span class="ic">📞</span> Live Queue</div>
+          <div class="sb-gl">工作</div>
+          <div class="si"><span class="ic">🎧</span> My Workspace</div>
+          <div class="si"><span class="ic">🎫</span> Tiket</div>
+          <div class="sb-gl">管理</div>
+          <div class="si"><span class="ic">👥</span> Agen</div>
+          <div class="si"><span class="ic">🤖</span> Chatbot AI</div>
+          <div class="si act"><span class="ic">📈</span> Laporan</div>
+          <div class="si"><span class="ic">⚙️</span> Pengaturan</div>
+        </div>
+        <div class="sb-user"><div class="av" style="background:#1a73e8">A</div><div class="su-info"><div class="un">Admin Budi</div><div class="ur">Super Admin</div></div></div>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <div class="tb-title">📈 Laporan & Analitik</div>
+          <div class="sp"></div>
+          <div style="display:flex;gap:6px">
+            <select style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px"><option>本周</option><option>本月</option></select>
+            <select style="padding:4px 9px;border-radius:5px;border:1px solid var(--bor);font-size:11px"><option>全部渠道</option></select>
+            <button style="padding:4px 12px;background:#1a73e8;color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer">导出报表 ↓</button>
+          </div>
+        </div>
+        <div class="content">
+          <div class="rkpis">
+            <div class="rk"><div class="rv">94.2%</div><div class="rl">接听率</div><div class="rt up">↑ +1.5%</div></div>
+            <div class="rk"><div class="rv">3m24s</div><div class="rl">平均处理时长 AHT</div><div class="rt dn">↑ 偏高</div></div>
+            <div class="rk"><div class="rv">5.8%</div><div class="rl">放弃率</div><div class="rt up">↓ -0.3%</div></div>
+            <div class="rk"><div class="rv">62%</div><div class="rl">AI 自动解决率</div><div class="rt up">↑ +4%</div></div>
+            <div class="rk"><div class="rv">4.6⭐</div><div class="rl">CSAT 评分</div><div class="rt up">↑ +0.1</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-bottom:10px">
+            <div class="dc">
+              <div class="dc-t"><div class="dd" style="background:#1a73e8"></div>本周来电量趋势</div>
+              <div class="bars" style="height:90px">
+                <div class="bar" style="height:72%;background:#bbdefb" title="周一"></div>
+                <div class="bar" style="height:88%;background:#1a73e8" title="周二"></div>
+                <div class="bar" style="height:65%;background:#64b5f6" title="周三"></div>
+                <div class="bar" style="height:95%;background:#1565c0" title="周四"></div>
+                <div class="bar" style="height:80%;background:#1a73e8" title="周五"></div>
+                <div class="bar" style="height:40%;background:#90caf9" title="周六"></div>
+                <div class="bar" style="height:28%;background:#bbdefb" title="周日"></div>
+              </div>
+              <div class="bls"><div class="bl">周一</div><div class="bl">周二</div><div class="bl">周三</div><div class="bl">周四</div><div class="bl">周五</div><div class="bl">周六</div><div class="bl">周日</div></div>
+            </div>
+            <div class="dc">
+              <div class="dc-t"><div class="dd" style="background:#7b1fa2"></div>坐席绩效排名（本周）</div>
+              <div style="font-size:11px">
+                <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f5f5f5"><span style="color:#f5a623;font-weight:700;width:16px">🥇</span><span style="flex:1">Siti Rahayu</span><span style="color:var(--p);font-weight:600">4.9⭐</span><span style="color:var(--txt2);width:40px;text-align:right">312通</span></div>
+                <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f5f5f5"><span style="color:#9e9e9e;font-weight:700;width:16px">🥈</span><span style="flex:1">Rizky Pratama</span><span style="color:var(--p);font-weight:600">4.8⭐</span><span style="color:var(--txt2);width:40px;text-align:right">287通</span></div>
+                <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f5f5f5"><span style="color:#cd7f32;font-weight:700;width:16px">🥉</span><span style="flex:1">Dewi Lestari</span><span style="color:var(--p);font-weight:600">4.7⭐</span><span style="color:var(--txt2);width:40px;text-align:right">265通</span></div>
+                <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f5f5f5"><span style="color:var(--txt2);width:16px">4</span><span style="flex:1">Budi Santoso</span><span style="color:var(--p);font-weight:600">4.6⭐</span><span style="color:var(--txt2);width:40px;text-align:right">241通</span></div>
+                <div style="display:flex;align-items:center;gap:7px;padding:5px 0"><span style="color:var(--txt2);width:16px">5</span><span style="flex:1">Ayu Permata</span><span style="color:var(--p);font-weight:600">4.5⭐</span><span style="color:var(--txt2);width:40px;text-align:right">198通</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dc">
+            <div class="dc-t"><div class="dd" style="background:#1ab26b"></div>AI 机器人 vs 人工处理对比（本月）</div>
+            <div style="display:flex;gap:16px;align-items:center">
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px"><span>🤖 AI 自动处理</span><span style="font-weight:700;color:#1ab26b">62%</span></div>
+                <div style="background:#f0f4fb;border-radius:4px;height:12px"><div style="width:62%;background:#1ab26b;height:100%;border-radius:4px"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:8px;margin-bottom:5px"><span>👤 人工处理</span><span style="font-weight:700;color:#1a73e8">38%</span></div>
+                <div style="background:#f0f4fb;border-radius:4px;height:12px"><div style="width:38%;background:#1a73e8;height:100%;border-radius:4px"></div></div>
+              </div>
+              <div style="display:flex;gap:9px">
+                <div style="text-align:center;background:#e6f4ea;padding:8px 12px;border-radius:7px;font-size:11px"><div style="font-size:16px;font-weight:700;color:#1ab26b">↓42%</div><div>人工成本节省</div></div>
+                <div style="text-align:center;background:#e8f0fe;padding:8px 12px;border-radius:7px;font-size:11px"><div style="font-size:16px;font-weight:700;color:#1a73e8">8,421</div><div>Bot 处理量</div></div>
+                <div style="text-align:center;background:#f3e8fd;padding:8px 12px;border-radius:7px;font-size:11px"><div style="font-size:16px;font-weight:700;color:#7b1fa2">91%</div><div>Bot 准确率</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- ========== Screen 5: AI 机器人配置 ========== -->
+<div class="screen-block" id="s5">
+  <div class="screen-label"><span class="sn">Screen 5</span><span class="st">AI 机器人配置 — 印尼语对话流程</span></div>
+  <div class="screen-desc">可视化对话流程编辑器：支持 Bahasa Indonesia 意图配置、条件分支、人工接管触发</div>
+  <div class="bshell">
+    <div class="bbar"><div class="bdot bd-r"></div><div class="bdot bd-y"></div><div class="bdot bd-g"></div><div class="burl">app.nusacall.id/chatbot/editor</div></div>
+    <div class="app">
+      <div class="sb">
+        <div class="sb-logo"><div class="nm">🏝️ NusaCall</div><div class="sm">Pusat Kontak Cerdas</div></div>
+        <div class="sb-menu">
+          <div class="sb-gl">监控</div>
+          <div class="si"><span class="ic">📊</span> Dashboard</div>
+          <div class="si"><span class="ic">📞</span> Live Queue</div>
+          <div class="sb-gl">工作</div>
+          <div class="si"><span class="ic">🎧</span> My Workspace</div>
+          <div class="si"><span class="ic">🎫</span> Tiket</div>
+          <div class="sb-gl">管理</div>
+          <div class="si"><span class="ic">👥</span> Agen</div>
+          <div class="si act"><span class="ic">🤖</span> Chatbot AI</div>
+          <div class="si"><span class="ic">📈</span> Laporan</div>
+          <div class="si"><span class="ic">⚙️</span> Pengaturan</div>
+        </div>
+        <div class="sb-user"><div class="av" style="background:#1a73e8">A</div><div class="su-info"><div class="un">Admin Budi</div><div class="ur">Super Admin</div></div></div>
+      </div>
+      <div class="main-area">
+        <div class="topbar">
+          <div class="tb-title">🤖 Konfigurasi Chatbot AI</div>
+          <div class="sp"></div>
+          <div style="font-size:11px;background:#e6f4ea;color:#1ab26b;padding:3px 10px;border-radius:10px;font-weight:700">● 已上线运行</div>
+          <button style="padding:4px 12px;background:#1a73e8;color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;margin-left:8px">保存 & 发布</button>
+        </div>
+        <div class="content">
+          <div class="bot-layout">
+            <div class="bot-left">
+              <div style="background:#fff;border-radius:8px;border:1px solid var(--bor);padding:11px">
+                <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--p)">🧩 节点库（拖拽使用）</div>
+                <div class="fn fn-start"><div class="fn-t">🟢 触发器</div><div class="fn-d">对话开始、关键词、IVR 转接</div></div>
+                <div class="fn fn-cond"><div class="fn-t">🔀 条件判断</div><div class="fn-d">意图识别 / 关键词分支</div></div>
+                <div class="fn fn-act"><div class="fn-t">💬 发送消息</div><div class="fn-d">文本 / 图片 / 按钮 / 快捷回复</div></div>
+                <div class="fn fn-act"><div class="fn-t">🔍 查询数据</div><div class="fn-d">调用 API / 查订单 / 查账单</div></div>
+                <div class="fn" style="border-color:#7b1fa2;background:#f3e8fd"><div class="fn-t">👤 转人工</div><div class="fn-d">技能组分配 / VIP 优先队列</div></div>
+                <div class="fn fn-end"><div class="fn-t">🔴 结束对话</div><div class="fn-d">CSAT 评分 / 关闭会话</div></div>
+              </div>
+              <div style="background:#fff;border-radius:8px;border:1px solid var(--bor);padding:11px">
+                <div style="font-size:11px;font-weight:700;margin-bottom:7px">📊 运行数据</div>
+                <div style="font-size:11px;color:var(--txt2);line-height:2">
+                  <div>触发次数：<strong style="color:var(--p)">8,421 次/天</strong></div>
+                  <div>完全自动率：<strong style="color:#1ab26b">62%</strong></div>
+                  <div>转人工率：<strong style="color:#e65100">38%</strong></div>
+                  <div>平均会话时长：<strong>45s</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="bot-right">
+              <div class="flow-canvas">
+                <div style="font-size:11px;font-weight:700;color:var(--txt2);margin-bottom:14px">当前流程：WhatsApp 账单咨询机器人 v2.1</div>
+                <div style="display:flex;flex-direction:column;align-items:center">
+                  <div class="flow-node" style="border-color:#1ab26b;background:#e6f4ea;width:200px">
+                    <div class="fn-t">🟢 用户发送消息</div>
+                    <div class="fn-d">WhatsApp / 电话 IVR 触发</div>
+                  </div>
+                  <div class="conn-line"></div>
+                  <div class="flow-node" style="border-color:#f5a623;background:#fff3e0;width:200px">
+                    <div class="fn-t">🔀 NLP 意图识别</div>
+                    <div class="fn-d">Bahasa Indonesia 模型 v2.1<br>置信度阈值：&gt; 0.85</div>
+                  </div>
+                  <div class="conn-line"></div>
+                  <div style="display:flex;gap:20px;justify-content:center">
+                    <div style="display:flex;flex-direction:column;align-items:center">
+                      <div style="font-size:10px;color:#e65100;margin-bottom:6px">账单问题</div>
+                      <div class="flow-node" style="border-color:#1a73e8;background:#e8f0fe;width:160px">
+                        <div class="fn-t">🔍 查询账单 API</div>
+                        <div class="fn-d">调用计费系统<br>返回账单详情</div>
+                      </div>
+                      <div class="conn-line"></div>
+                      <div class="flow-node" style="border-color:#1a73e8;background:#e8f0fe;width:160px">
+                        <div class="fn-t">💬 回复账单信息</div>
+                        <div class="fn-d">发送结构化消息<br>含退款按钮</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center">
+                      <div style="font-size:10px;color:#7b1fa2;margin-bottom:6px">其他 / 低置信度</div>
+                      <div class="flow-node" style="border-color:#7b1fa2;background:#f3e8fd;width:160px">
+                        <div class="fn-t">👤 转接人工坐席</div>
+                        <div class="fn-d">VIP → 优先队列<br>普通 → 技能组分配</div>
+                      </div>
+                      <div class="conn-line"></div>
+                      <div class="flow-node" style="border-color:#7b1fa2;background:#f3e8fd;width:160px">
+                        <div class="fn-t">📋 传递上下文</div>
+                        <div class="fn-d">会话摘要 + 意图<br>推送给坐席工作台</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="conn-line" style="margin-top:10px"></div>
+                  <div class="flow-node" style="border-color:#d32f2f;background:#fce8e6;width:200px;margin-top:4px">
+                    <div class="fn-t">🔴 结束 + CSAT 评分</div>
+                    <div class="fn-d">"Terima kasih! Silahkan nilai layanan kami ⭐⭐⭐⭐⭐"</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .screens -->
+
+<!-- =============== 模态框 & Toast =============== -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center">
+  <div id="modal-box" style="background:#fff;border-radius:14px;padding:28px 32px;max-width:480px;width:92%;box-shadow:0 8px 40px rgba(0,0,0,.25);position:relative">
+    <button onclick="closeModal()" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#999">×</button>
+    <div id="modal-title" style="font-size:16px;font-weight:700;margin-bottom:10px"></div>
+    <div id="modal-body" style="font-size:13px;color:#5a6280;line-height:1.8"></div>
+    <div id="modal-footer" style="margin-top:18px;display:flex;gap:8px;justify-content:flex-end"></div>
+  </div>
+</div>
+<div id="toast" style="display:none;position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 22px;border-radius:30px;font-size:13px;font-weight:600;z-index:1000;box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none"></div>
+
+<style>
+/* 通用交互样式 */
+.clickable{cursor:pointer;transition:all .15s}
+.clickable:hover{opacity:.85;transform:translateY(-1px)}
+.si{cursor:pointer;transition:background .15s}
+.ctab{cursor:pointer;transition:background .15s}
+.modal-btn{padding:8px 20px;border-radius:7px;border:none;font-size:13px;font-weight:600;cursor:pointer}
+.modal-btn-pri{background:#1a73e8;color:#fff}
+.modal-btn-pri:hover{background:#1558b0}
+.modal-btn-sec{background:#f0f4fb;color:#1d2433}
+.modal-btn-sec:hover{background:#dde3ef}
+.modal-btn-red{background:#fce8e6;color:#d32f2f}
+.modal-btn-red:hover{background:#f5c6c2}
+/* 动画 */
+@keyframes toastIn{from{opacity:0;bottom:20px}to{opacity:1;bottom:32px}}
+@keyframes modalIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+#modal-box{animation:modalIn .18s ease}
+/* 通话计时器闪烁 */
+@keyframes blink{50%{opacity:.4}}
+.recording-dot{display:inline-block;width:8px;height:8px;background:#e8401a;border-radius:50%;animation:blink 1s infinite;margin-right:4px}
+/* hover 效果 */
+.tt tr:hover td{background:#f0f4fb!important;cursor:pointer}
+.ar:hover{background:#f7f9fc;cursor:pointer}
+.hi:hover{background:#f7f9fc;cursor:pointer}
+.ai-s:hover{border-color:#1a73e8!important;color:#1a73e8!important;background:#f0f6ff!important}
+</style>
+
+<script>
+// ====== 工具函数 ======
+function toast(msg, color){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.background = color || '#1d2433';
+  el.style.display = 'block';
+  el.style.animation = 'none';
+  el.offsetHeight; // reflow
+  el.style.animation = 'toastIn .25s ease';
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.style.display='none', 2400);
+}
+function openModal(title, body, btns){
+  document.getElementById('modal-title').innerHTML = title;
+  document.getElementById('modal-body').innerHTML = body;
+  const f = document.getElementById('modal-footer');
+  f.innerHTML = '';
+  (btns||[]).forEach(b=>{
+    const btn = document.createElement('button');
+    btn.className = 'modal-btn ' + (b.cls||'modal-btn-sec');
+    btn.textContent = b.label;
+    btn.onclick = b.action || closeModal;
+    f.appendChild(btn);
+  });
+  const o = document.getElementById('modal-overlay');
+  o.style.display = 'flex';
+}
+function closeModal(){
+  document.getElementById('modal-overlay').style.display = 'none';
+}
+document.getElementById('modal-overlay').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+// ====== 侧边栏菜单切换 ======
+document.querySelectorAll('.si').forEach(item=>{
+  item.addEventListener('click', function(){
+    const parentSb = this.closest('.sb');
+    parentSb.querySelectorAll('.si').forEach(s=>s.classList.remove('act'));
+    this.classList.add('act');
+    const name = this.querySelector('.ic') ? this.querySelector('.ic').nextSibling?.textContent?.trim() : '';
+    if(name) toast('📌 切换到：' + name.split('<')[0]);
+  });
+});
+
+// ====== 顶部页面锚点导航高亮 ======
+document.querySelectorAll('.page-nav a:not(.back)').forEach(a=>{
+  a.addEventListener('click', function(){
+    document.querySelectorAll('.page-nav a').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+// ====== Screen1：仪表盘交互 ======
+// KPI 卡点击
+document.querySelectorAll('.kc').forEach(card=>{
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function(){
+    const label = this.querySelector('.kl')?.textContent || '';
+    const val = this.querySelector('.kv')?.textContent || '';
+    openModal('📊 ' + label,
+      `<strong style="font-size:20px;color:#1a73e8">${val}</strong><br><br>
+       与上周同期对比分析、各小时分布、渠道拆分等详细数据已加载。<br><br>
+       <em style="color:#bbb">（完整报表请前往「Laporan」页面查看）</em>`,
+      [{label:'查看完整报表', cls:'modal-btn-pri', action:()=>{closeModal();toast('📈 跳转报表中心...');}},
+       {label:'关闭', action:closeModal}]);
+  });
+});
+
+// 柱状图 bar 点击
+document.querySelectorAll('.bar').forEach(bar=>{
+  bar.style.cursor = 'pointer';
+  bar.addEventListener('click', function(){
+    const info = this.title || '该时段';
+    toast('📞 ' + info);
+  });
+});
+
+// 坐席行点击
+document.querySelectorAll('.ar').forEach(row=>{
+  row.addEventListener('click', function(){
+    const name = this.querySelector('.an')?.textContent || '坐席';
+    const status = this.querySelector('.sb2')?.textContent || '';
+    openModal('👤 ' + name,
+      `<div style="display:flex;gap:12px;margin-bottom:12px">
+         <div style="width:48px;height:48px;border-radius:50%;background:#1a73e8;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:700">${name[0]}</div>
+         <div><div style="font-weight:700;font-size:15px">${name}</div><div style="font-size:12px;color:#888;margin-top:2px">当前状态：<strong>${status}</strong></div></div>
+       </div>
+       今日接听：<strong>12 通</strong> &nbsp;|&nbsp; AHT：<strong>3m28s</strong> &nbsp;|&nbsp; CSAT：<strong>4.8⭐</strong><br><br>
+       最近通话于 14:32 结束，时长 4m12s。`,
+      [{label:'强制小休', cls:'modal-btn-sec', action:()=>{closeModal();toast('⏸️ 已将 '+name+' 设为小休');}},
+       {label:'发送消息', cls:'modal-btn-pri', action:()=>{closeModal();toast('💬 消息已发送给 '+name);}},
+       {label:'关闭', action:closeModal}]);
+  });
+});
+
+// 渠道条点击
+document.querySelectorAll('.ch-row').forEach(row=>{
+  row.style.cursor = 'pointer';
+  row.addEventListener('click', function(){
+    const label = this.querySelector('.ch-label')?.textContent || '';
+    const val = this.querySelector('.ch-val')?.textContent || '';
+    toast('📊 ' + label.trim() + ' 占比 ' + val);
+  });
+});
+
+// ====== Screen2：来电工作台交互 ======
+// 通话计时器（让录音点跳动）
+document.querySelectorAll('.ctimer').forEach(timer=>{
+  // 添加录音动效标识
+  const parent = timer.parentElement;
+  let sec = 277; // 4:37
+  setInterval(()=>{
+    sec++;
+    const m = Math.floor(sec/60).toString().padStart(2,'0');
+    const s = (sec%60).toString().padStart(2,'0');
+    timer.textContent = m+':'+s;
+  }, 1000);
+});
+
+// 通话控制按钮
+function setupCallBtn(selector, label, action){
+  document.querySelectorAll(selector).forEach(btn=>{
+    btn.addEventListener('click', action || (()=>toast(label)));
+  });
+}
+
+// 静音按钮
+document.querySelectorAll('.cb-b').forEach((btn,i)=>{
+  if(i===0){ // 只有第一个是静音按钮
+    let muted = false;
+    btn.addEventListener('click', function(){
+      muted = !muted;
+      this.style.background = muted ? '#d32f2f' : '';
+      this.style.color = muted ? '#fff' : '';
+      this.querySelector('.ci').textContent = muted ? '🔇' : '🔇';
+      this.childNodes[1].textContent = muted ? '取消静音' : '静音';
+      toast(muted ? '🔇 已静音' : '🔊 已取消静音');
+    });
+  }
+});
+
+// 保持按钮
+document.querySelectorAll('.cb-o').forEach(btn=>{
+  let held = false;
+  btn.addEventListener('click', function(){
+    held = !held;
+    this.style.background = held ? '#e65100' : '';
+    this.style.color = held ? '#fff' : '';
+    toast(held ? '⏸️ 通话已保持，客户将听到等待音乐' : '▶️ 已恢复通话');
+  });
+});
+
+// 转接按钮
+document.querySelectorAll('.cb-p').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    openModal('📲 转接通话',
+      `<div style="margin-bottom:12px">选择转接目标：</div>
+       <div style="display:flex;flex-direction:column;gap:8px">
+         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+           <input type="radio" name="xfer" value="supervisor"> <span>👔 主管 — Rizky Pratama（空闲）</span>
+         </label>
+         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+           <input type="radio" name="xfer" value="billing"> <span>💰 账单专组 — 3 人空闲</span>
+         </label>
+         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+           <input type="radio" name="xfer" value="tech"> <span>🔧 技术支持组 — 1 人空闲</span>
+         </label>
+       </div>`,
+      [{label:'确认转接', cls:'modal-btn-pri', action:()=>{closeModal();toast('📲 转接中，请稍候...');}},
+       {label:'取消', action:closeModal}]);
+  });
+});
+
+// 会议按钮
+document.querySelectorAll('.cb-g').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    openModal('👥 发起三方会议',
+      `邀请参与方加入当前通话：<br><br>
+       <input placeholder="输入坐席姓名或工号..." style="width:100%;padding:8px 12px;border:1px solid #dde3ef;border-radius:6px;font-size:13px;margin-top:4px">
+       <div style="margin-top:10px;font-size:12px;color:#888">当前在线坐席：Budi（空闲）、Ayu（空闲）</div>`,
+      [{label:'发起会议', cls:'modal-btn-pri', action:()=>{closeModal();toast('👥 三方会议已发起');}},
+       {label:'取消', action:closeModal}]);
+  });
+});
+
+// 挂断按钮
+document.querySelectorAll('.cb-hang').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    openModal('📵 确认挂断？',
+      `通话时长：<strong>04:37</strong><br>挂断后将自动进入「话后处理」状态（ACW），请完成备注后再接下一通。`,
+      [{label:'确认挂断', cls:'modal-btn-red', action:()=>{closeModal();toast('📵 通话已结束，进入 ACW 状态', '#d32f2f');}},
+       {label:'继续通话', cls:'modal-btn-pri', action:closeModal}]);
+  });
+});
+
+// CRM 标签切换
+document.querySelectorAll('.ctab').forEach(tab=>{
+  tab.addEventListener('click', function(){
+    const tabs = this.closest('.ctabs');
+    tabs.querySelectorAll('.ctab').forEach(t=>t.classList.remove('act'));
+    this.classList.add('act');
+    toast('📋 切换到：' + this.textContent);
+  });
+});
+
+// 历史记录点击
+document.querySelectorAll('.hi').forEach(item=>{
+  item.addEventListener('click', function(){
+    const title = this.querySelector('.ht')?.textContent || '';
+    const desc = this.querySelector('.hd')?.textContent || '';
+    const time = this.querySelector('.hm')?.textContent || '';
+    openModal('📋 ' + title,
+      `<div style="color:#5a6280;font-size:13px;line-height:1.9">
+         <div>${desc}</div>
+         <div style="margin-top:8px;font-size:11px;color:#bbb">${time}</div>
+       </div>`,
+      [{label:'关联到本次工单', cls:'modal-btn-pri', action:()=>{closeModal();toast('✅ 已关联');}},
+       {label:'关闭', action:closeModal}]);
+  });
+});
+
+// AI 话术推荐点击（一键复制到备注）
+document.querySelectorAll('.ai-s').forEach(sug=>{
+  sug.addEventListener('click', function(){
+    const text = this.textContent.replace(/^💡\s*/, '');
+    toast('✅ 话术已复制到备注区', '#1ab26b');
+    const noteArea = document.querySelector('.note-area');
+    if(noteArea) noteArea.textContent = text;
+  });
+});
+
+// 保存备注按钮
+document.querySelectorAll('.note-box button').forEach(btn=>{
+  btn.addEventListener('click', ()=>toast('✅ 备注已保存', '#1ab26b'));
+});
+
+// ====== Screen3：工单交互 ======
+// 工单行点击
+document.querySelectorAll('.tt tbody tr').forEach(row=>{
+  row.addEventListener('click', function(e){
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'A') return;
+    const tid = this.querySelector('.tid')?.textContent || '';
+    const title = this.cells[2]?.textContent || '';
+    const customer = this.cells[3]?.textContent || '';
+    const status = this.querySelector('.tsta')?.textContent || '';
+    const sla = this.cells[8]?.textContent || '';
+    openModal('🎫 工单详情 ' + tid,
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;line-height:2">
+         <div><span style="color:#888">标题：</span><strong>${title}</strong></div>
+         <div><span style="color:#888">客户：</span>${customer}</div>
+         <div><span style="color:#888">状态：</span>${status}</div>
+         <div><span style="color:#888">SLA：</span>${sla}</div>
+       </div>
+       <hr style="margin:12px 0;border:none;border-top:1px solid #f0f0f0">
+       <div style="font-size:13px;color:#888">问题描述：客户通过电话反映该问题，需要优先跟进处理。</div>`,
+      [{label:'标记处理中', cls:'modal-btn-pri', action:()=>{closeModal();toast('✅ 工单已更新为「处理中」', '#1ab26b');}},
+       {label:'指派坐席', cls:'modal-btn-sec', action:()=>{closeModal();toast('👤 请选择指派对象...');}},
+       {label:'关闭', action:closeModal}]);
+  });
+});
+
+// 工单「查看」链接
+document.querySelectorAll('.tt a').forEach(a=>{
+  a.style.cursor='pointer';
+  a.addEventListener('click', function(e){
+    e.stopPropagation();
+    const row = this.closest('tr');
+    row.click();
+  });
+});
+
+// 「新建工单」按钮
+document.querySelectorAll('button').forEach(btn=>{
+  if(btn.textContent.includes('Buat Tiket')){
+    btn.addEventListener('click', ()=>{
+      openModal('🎫 新建工单',
+        `<div style="display:flex;flex-direction:column;gap:10px">
+           <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">工单标题 *</label>
+           <input placeholder="简要描述问题..." style="width:100%;padding:7px 11px;border:1px solid #dde3ef;border-radius:6px;font-size:13px"></div>
+           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+             <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">优先级</label>
+             <select style="width:100%;padding:7px;border:1px solid #dde3ef;border-radius:6px;font-size:12px"><option>普通</option><option>高</option><option>紧急</option></select></div>
+             <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">渠道</label>
+             <select style="width:100%;padding:7px;border:1px solid #dde3ef;border-radius:6px;font-size:12px"><option>📞 电话</option><option>💬 WhatsApp</option><option>📧 Email</option></select></div>
+           </div>
+           <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">指派给</label>
+           <select style="width:100%;padding:7px;border:1px solid #dde3ef;border-radius:6px;font-size:12px"><option>自动分配</option><option>Siti Rahayu</option><option>Budi Santoso</option><option>Dewi Lestari</option></select></div>
+         </div>`,
+        [{label:'创建工单', cls:'modal-btn-pri', action:()=>{closeModal();toast('✅ 工单已创建', '#1ab26b');}},
+         {label:'取消', action:closeModal}]);
+    });
+  }
+});
+
+// 工单筛选器
+document.querySelectorAll('.tt ~ div select, .content select').forEach(sel=>{
+  sel.addEventListener('change', function(){
+    toast('🔍 筛选：' + this.value);
+  });
+});
+
+// ====== Screen4：报表交互 ======
+document.querySelectorAll('.rk').forEach(card=>{
+  card.style.cursor='pointer';
+  card.addEventListener('click', function(){
+    const v = this.querySelector('.rv')?.textContent||'';
+    const l = this.querySelector('.rl')?.textContent||'';
+    toast('📊 ' + l + '：' + v);
+  });
+});
+
+// 导出按钮
+document.querySelectorAll('button').forEach(btn=>{
+  if(btn.textContent.includes('导出报表')){
+    btn.addEventListener('click', ()=>{
+      openModal('📥 导出报表',
+        `<div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+             <input type="radio" name="exp" checked> 📊 Excel (.xlsx) — 完整数据表格
+           </label>
+           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+             <input type="radio" name="exp"> 📄 PDF — 管理层汇报版
+           </label>
+           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border:1px solid #dde3ef;border-radius:6px">
+             <input type="radio" name="exp"> 📧 Email 发送给我
+           </label>
+         </div>`,
+        [{label:'开始导出', cls:'modal-btn-pri', action:()=>{closeModal();toast('📥 正在生成报表，请稍候...');}},
+         {label:'取消', action:closeModal}]);
+    });
+  }
+});
+
+// ====== Screen5：AI 机器人交互 ======
+// 节点点击
+document.querySelectorAll('.fn').forEach(node=>{
+  node.addEventListener('click', function(){
+    const title = this.querySelector('.fn-t')?.textContent||'节点';
+    const desc = this.querySelector('.fn-d')?.textContent||'';
+    openModal('🧩 编辑节点：' + title,
+      `<div style="font-size:13px;color:#888;margin-bottom:12px">${desc}</div>
+       <div style="display:flex;flex-direction:column;gap:8px">
+         <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">节点名称</label>
+         <input value="${title}" style="width:100%;padding:7px 11px;border:1px solid #dde3ef;border-radius:6px;font-size:13px"></div>
+         <div><label style="font-size:12px;color:#888;display:block;margin-bottom:3px">描述</label>
+         <textarea style="width:100%;padding:7px 11px;border:1px solid #dde3ef;border-radius:6px;font-size:13px;height:70px">${desc}</textarea></div>
+       </div>`,
+      [{label:'保存节点', cls:'modal-btn-pri', action:()=>{closeModal();toast('✅ 节点已保存', '#1ab26b');}},
+       {label:'删除节点', cls:'modal-btn-red', action:()=>{closeModal();toast('🗑️ 节点已删除');}},
+       {label:'取消', action:closeModal}]);
+  });
+});
+
+// flow-node 点击
+document.querySelectorAll('.flow-node').forEach(node=>{
+  node.addEventListener('click', function(){
+    const title = this.querySelector('.fn-t')?.textContent||'节点';
+    toast('🔧 点击编辑：' + title);
+  });
+});
+
+// 保存&发布按钮
+document.querySelectorAll('button').forEach(btn=>{
+  if(btn.textContent.includes('保存 & 发布')){
+    btn.addEventListener('click', ()=>{
+      openModal('🚀 发布确认',
+        `即将将当前流程 <strong>「WhatsApp 账单咨询机器人 v2.1」</strong> 发布上线。<br><br>
+         发布后将立即对所有用户生效，请确认已完成测试。`,
+        [{label:'确认发布', cls:'modal-btn-pri', action:()=>{closeModal();toast('🚀 机器人已成功发布上线！', '#1ab26b');}},
+         {label:'先测试', cls:'modal-btn-sec', action:()=>{closeModal();toast('🧪 已进入沙盒测试模式');}},
+         {label:'取消', action:closeModal}]);
+    });
+  }
+});
+
+// ====== 通用：所有独立按钮兜底 ======
+// PRD 返回链接
+document.querySelectorAll('.back').forEach(a=>{
+  a.addEventListener('click', function(e){
+    // 正常跳转，不拦截
+  });
+});
+
+// select 全局 change
+document.querySelectorAll('select').forEach(sel=>{
+  if(!sel.dataset.bound){
+    sel.dataset.bound='1';
+    sel.addEventListener('change', function(){
+      if(this.value) toast('🔍 ' + this.value);
+    });
+  }
+});
+
+console.log('[NusaCall Prototype] Interactions loaded ✓');
+</script>
+</body>
+</html>
